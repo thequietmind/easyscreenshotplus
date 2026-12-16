@@ -3,6 +3,8 @@
 Capture, edit, and save screenshots in Firefox — select a region, grab the
 visible area, or capture an entire web page, then annotate and save.
 
+[Add to Firefox](https://addons.mozilla.org/en-US/firefox/addon/easyscreenshot-plus/) · [Website](https://easyscreenshotplus.com/) · [User guide](https://easyscreenshotplus.com/support/)
+
 > This project is a community-maintained fork of Easy Screenshot for Firefox,
 > focused on bug fixes, quality-of-life improvements, and modern Firefox compatibility.
 
