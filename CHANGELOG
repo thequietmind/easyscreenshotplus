@@ -12,6 +12,11 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Delete and Backspace remove a selected annotation only while the Select tool
   is active.
 
+### Fixed
+
+- Save and Copy now apply a pending crop selection before exporting, and
+  choosing Crop again applies the selection.
+
 ## [1.2.0] - 2026-06-19
 
 ### Added
