@@ -455,3 +455,38 @@ Object.entries(TOOL_KEYS).forEach(([tool, key]) => {
     assertActiveTool(editor, tool);
   });
 });
+
+["Delete", "Backspace"].forEach(key => {
+  [...Object.keys(TOOL_KEYS), "blur"]
+    .filter(tool => tool != "select")
+    .forEach(tool => {
+      test(`${key} keeps a hidden selection while ${tool} is active`, () => {
+        const editor = openEditor();
+        const rectangleId = editor.drawRectangle();
+        editor.clickButton(tool);
+        editor.pressKey(key);
+        assert.equal(editor.state.annotations.length, 1);
+        assert.equal(editor.state.selectedAnnotationId, rectangleId);
+        assert.equal(editor.state._history.length, 2);
+        assertActiveTool(editor, tool);
+      });
+    });
+
+  test(`${key} removes the selected annotation while Select is active`, () => {
+    const editor = openEditor();
+    editor.drawRectangle();
+    editor.pressKey(key);
+    assert.equal(editor.state.annotations.length, 0);
+    assert.equal(editor.state.selectedAnnotationId, null);
+
+    editor.clickButton("undo");
+    assert.equal(editor.state.annotations.length, 1);
+  });
+
+  test(`${key} in an editable field keeps the selected annotation`, () => {
+    const editor = openEditor();
+    editor.drawRectangle();
+    editor.pressKey(key, {nodeName: "TEXTAREA"});
+    assert.equal(editor.state.annotations.length, 1);
+  });
+});

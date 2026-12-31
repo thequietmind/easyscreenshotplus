@@ -1222,7 +1222,7 @@ var Editor = {
       this.render();
       evt.preventDefault();
     } else if (!editable && (evt.key == "Delete" || evt.key == "Backspace") &&
-        this.selectedAnnotation) {
+        this._getID(this._current) == "select" && this.selectedAnnotation) {
       this.removeAnnotation(this.selectedAnnotationId);
       this.commitVector();
       this.render();
