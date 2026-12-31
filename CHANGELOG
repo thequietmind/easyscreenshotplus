@@ -11,14 +11,14 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Changed
 
 - The Blur tool stays selected after each stroke and after Undo.
-- Delete and Backspace remove a selected annotation only while the Select tool
-  is active.
-- New lines have an arrowhead on one end by default.
+- The Line tool now draws an arrow by default instead of a plain line.
 
 ### Fixed
 
 - Save and Copy now apply a pending crop selection before exporting, and
   choosing Crop again applies the selection.
+- Delete and Backspace no longer remove a hidden selected annotation while
+  another tool is active.
 
 ## [1.2.0] - 2026-06-19
 
