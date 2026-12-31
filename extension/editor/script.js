@@ -470,6 +470,7 @@ var TextInput = {
 };
 
 const HISTORY_LENGTH_MAX = 50;
+const PENDING_CROP_SIZE_MIN = 5;
 var Editor = {
   _canvas: null,
   _ctx: null,
@@ -515,7 +516,13 @@ var Editor = {
     var newButton = newId ? this.buttons[newId] : null;
 
     if (newButton && newButton.simple) {
+      if (newId == "local" || newId == "copy") {
+        this.applyPendingCrop();
+      }
       newButton.start();
+      return;
+    }
+    if (newId == "crop" && this.applyPendingCrop()) {
       return;
     }
     if (oldButton && !oldButton.simple) {
@@ -1136,6 +1143,21 @@ var Editor = {
     this.selectedAnnotationId = null;
     this.commitRaster();
     this.render();
+  },
+  applyPendingCrop() {
+    var selection;
+    // The hidden overlay keeps its last dimensions, so they only count while
+    // Crop is active.
+    if (this._getID(this._current) != "crop") {
+      return false;
+    }
+    selection = Utils.parse(EditorCropOverlay._overlay.target);
+    if (!(selection.w >= PENDING_CROP_SIZE_MIN &&
+        selection.h >= PENDING_CROP_SIZE_MIN)) {
+      return false;
+    }
+    EditorCropOverlay.stop();
+    return true;
   },
   pushHistory() {
     this._history.push({
