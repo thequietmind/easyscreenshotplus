@@ -854,7 +854,6 @@ var Editor = {
       if (pointer.changed) {
         this.commitRaster();
       }
-      this.current = {id: "select"};
     } else {
       if (pointer.tool == "pencil" && pointer.points.length == 1) {
         this._preview = this.makePreview(point, evt.shiftKey);
@@ -1175,7 +1174,9 @@ var Editor = {
     this._baseCtx.putImageData(state.baseData, 0, 0);
     this.annotations = Annotations.clone(state.annotations);
     this.selectedAnnotationId = null;
-    this.current = {id: "select"};
+    if (this._getID(this._current) != "blur") {
+      this.current = {id: "select"};
+    }
     if (this._history.length <= 1) {
       this._disableUndo();
     }
