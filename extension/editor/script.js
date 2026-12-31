@@ -861,7 +861,6 @@ var Editor = {
       if (pointer.changed) {
         this.commitRaster();
       }
-      this.current = {id: "select"};
     } else {
       if (pointer.tool == "pencil" && pointer.points.length == 1) {
         this._preview = this.makePreview(point, evt.shiftKey);
@@ -1197,7 +1196,9 @@ var Editor = {
     this._baseCtx.putImageData(state.baseData, 0, 0);
     this.annotations = Annotations.clone(state.annotations);
     this.selectedAnnotationId = null;
-    this.current = {id: "select"};
+    if (this._getID(this._current) != "blur") {
+      this.current = {id: "select"};
+    }
     if (this._history.length <= 1) {
       this._disableUndo();
     }
@@ -1243,7 +1244,7 @@ var Editor = {
       this.render();
       evt.preventDefault();
     } else if (!editable && (evt.key == "Delete" || evt.key == "Backspace") &&
-        this.selectedAnnotation) {
+        this._getID(this._current) == "select" && this.selectedAnnotation) {
       this.removeAnnotation(this.selectedAnnotationId);
       this.commitVector();
       this.render();

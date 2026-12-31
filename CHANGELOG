@@ -6,6 +6,12 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- The Blur tool stays selected after each stroke and after Undo.
+- Delete and Backspace remove a selected annotation only while the Select tool
+  is active.
+
 ### Fixed
 
 - Save and Copy now apply a pending crop selection before exporting, and
