@@ -69,7 +69,7 @@
     "message": "Font Size"
   },
   "editor_crop_instruction": {
-    "message": "Drag to start, double click to finish"
+    "message": "Drag to start, double click or press Enter to finish. Save and Copy also apply the crop."
   },
   "save_file_prefix": {
     "message": "Screenshot"
